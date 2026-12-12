@@ -1,4 +1,4 @@
-# dsh-persona-memory
+# dsh-persona-mem
 
 给 [DeepSeek Harness](https://github.com/deepseek-ai) 的两用插件：**人格注入** + **长期记忆**，两个模块可独立开关。
 
@@ -37,16 +37,19 @@
 ## 安装
 
 ```bash
+# 从 npm
+dsh plugin --profile <profile> add dsh-persona-mem
+
+# 从 GitHub
+dsh plugin --profile <profile> add https://github.com/thluozw/dsh-persona-memory
+
 # 本地目录
 dsh plugin --profile <profile> add /path/to/dsh-persona-memory
-
-# 或从 GitHub
-dsh plugin --profile <profile> add https://github.com/thluozw/dsh-persona-memory
 ```
 
 装完重启 DSH。
 
-> 包名是 `@local/persona-memory`，属于本地 bundle 的命名习惯；客户端注册 id 必须与包名一致，改名前请同步改 `client.js` 里的 `id`。
+> 客户端注册 id 必须与 npm 包名一致（`dsh-persona-mem`）；改名时请同步修改 `client.js` 里的 `id`。
 
 ## 配置
 
@@ -54,7 +57,7 @@ dsh plugin --profile <profile> add https://github.com/thluozw/dsh-persona-memory
 
 | 键 | 默认 | 说明 |
 |---|---|---|
-| `dataDir` | 插件目录下 `data/` | 所有记忆数据；建议指到插件目录外 |
+| `dataDir` | `~/.dsh/persona-memory` | 所有记忆数据；放在插件目录外，升级不会动它 |
 | `timeZone` | `Asia/Shanghai` | 时间标注与按天归档用的时区 |
 | `personaEnabled` | `true` | 人格模块开关 |
 | `memoryEnabled` | `true` | 记忆模块开关 |
@@ -71,7 +74,8 @@ dsh plugin --profile <profile> add https://github.com/thluozw/dsh-persona-memory
 ## 数据布局
 
 ```
-<dataDir>/
+$DSH_HOME/persona-memory/   # 或自定义 dataDir
+
 ├── archive.sqlite      聊天归档（正本）
 ├── conversations/      按天导出的 JSONL
 ├── note.md             笔记，只增不改

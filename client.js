@@ -5,7 +5,7 @@
  * 两处共用本插件 Host 半的 HTTP 接口 /persona-memory-api。
  * 注册 id 必须等于 npm 包名（不是 patch 行 id）。
  */
-window.__ModuleLoader__.load({ id: '@local/persona-memory', factory: (require) => {
+window.__ModuleLoader__.load({ id: 'dsh-persona-mem', factory: (require) => {
   const React = require('react');
   const h = React.createElement;
 

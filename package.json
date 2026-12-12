@@ -1,7 +1,6 @@
 {
-  "name": "@local/persona-memory",
+  "name": "dsh-persona-mem",
   "version": "0.1.0",
-  "private": true,
   "type": "module",
   "description": "Split persona injection and long-term memory modules for DSH: layered persona prompt, SQLite chat archive, literal memory_find, notes and wiki pages.",
   "exports": {
@@ -57,5 +56,9 @@
     "persona",
     "memory",
     "long-term-memory"
-  ]
+  ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org"
+  }
 }

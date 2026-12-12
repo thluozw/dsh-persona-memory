@@ -1,6 +1,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, isAbsolute, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { homedir } from 'node:os';
 import { createHash } from 'node:crypto';
 import { createSystemMessage, createUserMessage } from '@deepseek-ai/dsh-llm';
 import { isAppendSurfaceEvent } from '@deepseek-ai/dsh-session';
@@ -45,7 +46,10 @@ const cap = (n) => (Number.isFinite(n) && n >= 0 ? Math.floor(n) : 0);
 
 function resolveDataDir(config) {
   const raw = config.dataDir || '';
-  const dir = raw ? (isAbsolute(raw) ? raw : resolve(raw)) : join(HERE, 'data');
+  // Default outside the package so an install upgrade never touches the user's memory.
+  const dshHome = process.env.DSH_HOME || join(homedir(), '.dsh');
+  const fallback = join(dshHome, 'persona-memory');
+  const dir = raw ? (isAbsolute(raw) ? raw : resolve(raw)) : fallback;
   mkdirSync(dir, { recursive: true, mode: 0o700 });
   return dir;
 }
