@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Persona and memory",
+    "description": "Two independent modules: layered persona injection into the system prompt, and long-term memory with a SQLite chat archive, literal search, notes and wiki pages.",
+    "detail": "docs/DETAIL.md"
+  }
+}

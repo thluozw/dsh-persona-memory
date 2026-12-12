@@ -1,0 +1,61 @@
+{
+  "name": "@local/persona-memory",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Split persona injection and long-term memory modules for DSH: layered persona prompt, SQLite chat archive, literal memory_find, notes and wiki pages.",
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./client": "./client.js"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "template.md",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "src/**/*.js",
+    "client.js"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-settings",
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "~4.0.5 || ~4.1.0",
+    "@deepseek-ai/dsh-llm": ">=0.2.1-rc.2 <0.3.0-0 || >=0.2.2-rc.1 <0.3.0-0",
+    "@deepseek-ai/dsh-session": ">=0.2.1-rc.2 <0.3.0-0 || >=0.2.2-rc.1 <0.3.0-0",
+    "@deepseek-ai/dsh-tools": ">=0.2.1-rc.2 <0.3.0-0 || >=0.2.2-rc.1 <0.3.0-0",
+    "@deepseek-ai/schemastery": "~3.18.5 || ~3.19.0"
+  },
+  "engines": {
+    "node": ">=22.16.0",
+    "dsh": ">=0.2.1-rc.2 <0.3.0-0 || >=0.2.2-rc.1 <0.3.0-0"
+  },
+  "license": "MIT",
+  "author": "thluozw",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/thluozw/dsh-persona-memory.git"
+  },
+  "homepage": "https://github.com/thluozw/dsh-persona-memory#readme",
+  "keywords": [
+    "deepseek-harness",
+    "dsh-plugin",
+    "persona",
+    "memory",
+    "long-term-memory"
+  ]
+}

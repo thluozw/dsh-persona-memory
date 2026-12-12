@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Persona and memory">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4aa3df"/>
+      <stop offset="1" stop-color="#1f5f8b"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="56" height="56" rx="14" fill="url(#g)"/>
+  <path d="M13 43c6-1 9-4 11-9 2-6 6-9 11-9 4 0 7 2 9 5 3-2 6-2 8-1-2 4-5 6-9 6-1 6-5 10-11 11-8 1-14-1-19-3z" fill="#eaf6ff"/>
+  <circle cx="42" cy="25" r="2.6" fill="#123b57"/>
+  <path d="M20 22h10M20 27h7" stroke="#eaf6ff" stroke-width="2.4" stroke-linecap="round"/>
+</svg>
