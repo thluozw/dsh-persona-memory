@@ -153,6 +153,7 @@ export function apply(ctx, inputConfig) {
   }
 
   // ---- Memory tools ----
+  const toolDisposers = new Map();
   if (memoryOn) {
     const toolDef = (name, description, parameters, run) => ({
       name,
@@ -230,12 +231,21 @@ export function apply(ctx, inputConfig) {
         return `记下了 ${stamped.length} 条。`;
       },
     );
-    ctx.on('agent/created', ({ agent }) => {
+    const registerTools = (agent) => {
+      if (toolDisposers.has(agent)) return;
       const reg = agent.ctx?.tools?.register;
       if (!reg) return;
       const offs = [findTool, readTool, noteTool].map((t) => reg.call(agent.ctx.tools, t));
-      agent.ctx.effect(() => offs.forEach((off) => off?.()));
-    });
+      const off = () => { for (const o of offs) o?.(); toolDisposers.delete(agent); };
+      toolDisposers.set(agent, off);
+      agent.ctx.effect(() => off);
+    };
+    ctx.on('agent/created', ({ agent }) => registerTools(agent));
+    // Tools registered on agent.ctx outlive a plugin reload, so cover agents that already exist
+    // (a reload must not leave an existing session without memory tools).
+    try {
+      for (const agent of ctx.get('agents')?.list?.() ?? []) registerTools(agent);
+    } catch { /* the registry may not be ready yet */ }
   }
 
   // ---- Memory block injection: build once, leave in the session, rebuild on refresh ----
@@ -381,6 +391,8 @@ export function apply(ctx, inputConfig) {
   ctx.effect(() => () => {
     for (const off of personaDisposers.values()) off();
     personaDisposers.clear();
+    for (const off of toolDisposers.values()) off();
+    toolDisposers.clear();
     store?.close();
   });
 

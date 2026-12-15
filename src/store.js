@@ -76,7 +76,9 @@ export function createArchiveStore(config, faults = { set() {}, clear() {} }) {
   }
 
   function sessionIds() {
-    return db.prepare('SELECT DISTINCT sessionId FROM progress').all().map(r => r.sessionId);
+    // Sessions that actually have archived records. `progress` is a resume cursor and stays empty
+    // here, so reading it made memory_find see no searchable sessions at all.
+    return memory.sessionIds();
   }
 
   function progressOf(sessionId) {
